@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AvatarGram — GameByte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4db8;--mint:#44f7a1;--yellow:#ffe66d;--purple:#7a5cff;--text:#f8f8ff;--muted:#aaa1ba}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#050507;color:var(--text);font-family:"VT323",monospace;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:18px 18px;
+}
+.top{
+  position:sticky;top:0;z-index:20;padding:16px;text-align:center;background:#08080c;
+  border-bottom:4px solid var(--purple);box-shadow:0 4px 0 var(--mint)
+}
+.brand{font:18px "Press Start 2P";text-shadow:3px 3px 0 var(--purple)}
+.shell{
+  width:min(920px,calc(100% - 18px));margin:26px auto 60px;background:#09090d;
+  border:4px solid var(--mint);box-shadow:8px 8px 0 var(--purple),14px 14px 0 rgba(255,77,184,.65)
+}
+.nav{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;
+  background:#0b0b10;border-bottom:3px solid var(--purple)
+}
+.nav button{
+  border:2px solid #3e354a;background:#111;color:#bbb1c7;padding:12px;
+  font:10px "Press Start 2P";cursor:pointer
+}
+.nav button.active{background:var(--pink);color:#000;border-color:#fff;box-shadow:4px 4px 0 var(--mint)}
+.tab{display:none} .tab.active{display:block}
+.profile{
+  position:relative;min-height:940px;padding:42px 34px;
+  background:radial-gradient(circle at 14% 16%,rgba(255,77,184,.08),transparent 20%),#050507
+}
+.level{position:absolute;left:34px;top:58px;width:170px}
+.level small{font:11px "Press Start 2P";color:var(--pink)}
+.level .num{font:48px "Press Start 2P";text-shadow:4px 4px 0 var(--pink);margin:10px 0 32px}
+.player{font:14px "Press Start 2P";color:var(--mint);line-height:1.5}
+.gameboy-wrap{display:flex;justify-content:center;padding-top:60px;margin-bottom:48px}
+.gameboy{
+  width:350px;padding:22px 24px 26px;background:var(--pink);border:5px solid #1a1020;
+  box-shadow:8px 8px 0 var(--purple),13px 13px 0 var(--mint)
+}
+.gbtop{text-align:center;font:9px "Press Start 2P";color:#2b1230;margin-bottom:12px}
+.screen{
+  height:245px;background:#183b2b;border:12px solid #34323b;
+  box-shadow:inset 0 0 0 4px #111;overflow:hidden
+}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.controls{display:flex;justify-content:space-between;padding:24px 18px 8px}
+.dpad{font:58px "Press Start 2P";color:#2d2633;line-height:1}
+.ab{display:flex;gap:12px;align-items:center;transform:rotate(-15deg)}
+.ab span{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:#7a1d63;border:4px solid #3b0d30;font:10px "Press Start 2P"
+}
+.window{
+  background:#f4a8d1;color:#32172e;border:4px solid #5e315c;
+  box-shadow:6px 6px 0 var(--purple);padding:18px;position:relative
+}
+.window-title{
+  display:inline-block;margin:-34px 0 14px;padding:7px 10px;background:var(--yellow);
+  border:3px solid #5e315c;font:8px "Press Start 2P"
+}
+.identity{position:absolute;right:36px;top:86px;width:250px}
+.identity h1{font:15px "Press Start 2P";margin:6px 0 12px}
+.identity p{font-size:20px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
+.full{grid-column:1/-1}
+.value{font-size:22px;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stats div{
+  background:#17121b;border:3px solid var(--mint);box-shadow:3px 3px 0 var(--purple);
+  text-align:center;padding:12px
+}
+.stats strong{display:block;color:var(--yellow);font:12px "Press Start 2P";margin-bottom:8px}
+.stats span{color:white;font-size:18px}
+
+.feed{padding:18px;display:grid;gap:20px}
+.post{background:#0e0e14;border:3px solid var(--purple);box-shadow:6px 6px 0 var(--pink)}
+.head{display:flex;align-items:center;gap:10px;padding:14px;background:#111117;border-bottom:2px solid #30283d}
+.mini{width:44px;height:44px;object-fit:cover;object-position:center 20%;border:2px solid var(--mint)}
+.user{font:10px "Press Start 2P";color:var(--yellow)}
+.label{font-size:18px;color:var(--muted)}
+.media{
+  width:100%;height:auto;display:block;object-fit:contain;background:#050507;
+  border-bottom:3px solid var(--mint)
+}
+.actions{padding:12px}
+.like{
+  border:2px solid var(--pink);background:#111;color:var(--pink);
+  padding:9px 12px;font:10px "Press Start 2P";cursor:pointer
+}
+.caption{
+  margin:0 14px 14px;padding:14px;border:3px solid var(--yellow);
+  box-shadow:4px 4px 0 var(--purple);font-size:22px
+}
+.comments{margin:0 14px 16px;padding:13px;border:2px solid #332a41;background:#0b0b10}
+.comment{display:flex;gap:10px;margin-top:9px}
+.bubble{background:#13131a;border:1px solid #3c324c;padding:8px 10px;font-size:18px;flex:1}
+.comment b{color:var(--pink)}
+.dot{
+  width:30px;height:30px;display:grid;place-items:center;background:var(--mint);
+  color:#000;border:2px solid white;font:9px "Press Start 2P"
+}
+.model-card{position:relative;background:#050507}
+.model-card img{width:100%;display:block}
+.model-badge{
+  position:absolute;left:18px;bottom:18px;padding:10px 12px;background:#0b0b10;
+  border:3px solid var(--mint);box-shadow:4px 4px 0 var(--purple);
+  font:10px "Press Start 2P";color:var(--yellow)
+}
+.gallery{padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gallery img{width:100%;height:auto;border:3px solid var(--mint);box-shadow:4px 4px 0 var(--purple)}
+@media(max-width:760px){
+  .identity{position:relative;right:auto;top:auto;width:100%;margin-bottom:30px}
+  .level{position:relative;left:auto;top:auto;width:auto;text-align:center}
+  .gameboy-wrap{padding-top:20px}
+  .grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .stats{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">AVATARGRAM // GAMEBYTE</div></header>
+
+<div class="shell">
+<nav class="nav">
+  <button class="active" data-tab="profile">PROFILE</button>
+  <button data-tab="feed">POSTS</button>
+  <button data-tab="gallery">GALLERY</button>
+</nav>
+
+<section id="profile" class="tab active">
+<div class="profile">
+  <div class="level">
+    <small>LEVEL</small><div class="num">01</div>
+    <small>PLAYER</small><div class="player">GAMEBYTE</div>
+  </div>
+
+  <div class="gameboy-wrap">
+    <div class="gameboy">
+      <div class="gbtop">AVATARGRAM SYSTEM</div>
+      <div class="screen"><img src="sources/mc1-4/avatar_mini_icon.png" alt="GameByte"></div>
+      <div class="controls">
+        <div class="dpad">✚</div>
+        <div class="ab"><span>B</span><span>A</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window identity">
+    <div class="window-title">HELLO !!</div>
+    <h1>GAMEBYTE</h1>
+    <p>Возраст: 14</p>
+    <p>Обзорщик игр, который проверяет новые режимы, необычные миры и игровые механики.</p>
+  </div>
+
+  <div class="grid">
+    <div class="window full">
+      <div class="window-title">SIGNATURE PHRASE</div>
+      <div class="value">«Проверим, стоит ли нажимать START!»</div>
+    </div>
+    <div class="window">
+      <div class="window-title">BLOG THEME</div>
+      <div class="value">Обзоры игр, Roblox-миров, инди-проектов и новых игровых режимов.</div>
+    </div>
+    <div class="window">
+      <div class="window-title">PERSONALITY</div>
+      <div class="value">Любопытный, честный, энергичный. Всегда ищет скрытые детали и пасхалки.</div>
+    </div>
+    <div class="window">
+      <div class="window-title">SUPER POWER</div>
+      <div class="value">Замечает баги, секретные проходы и слабые места игровых боссов.</div>
+    </div>
+    <div class="window">
+      <div class="window-title">MISSION</div>
+      <div class="value">Помогать подписчикам находить игры, в которые действительно интересно играть.</div>
+    </div>
+    <div class="window full">
+      <div class="window-title">PLAYER STATS</div>
+      <div class="stats">
+        <div><strong>4</strong><span>POSTS</span></div>
+        <div><strong>4 260</strong><span>FANS</span></div>
+        <div><strong>96</strong><span>FOLLOWING</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="feed" class="tab">
+<div class="feed">
+
+<article class="post">
+  <div class="head"><img class="mini" src="sources/mc1-4/avatar_mini_icon.png"><div><div class="user">GAMEBYTE</div><div class="label">Обзор #1</div></div></div>
+  <img class="media" src="sources/mc1-4/review_obzor1.png">
+  <div class="actions"><button class="like">♡ 167</button></div>
+  <div class="caption">Проверяю новую игру: стиль, механики, атмосфера и честность сложности. Стоит ли нажимать START?</div>
+  <div class="comments">
+    <div class="comment"><div class="dot">P</div><div class="bubble"><b>PixelFox</b> Обзор получился очень понятным!</div></div>
+    <div class="comment"><div class="dot">L</div><div class="bubble"><b>LunaPlay</b> Теперь тоже хочу попробовать ✨</div></div>
+  </div>
+</article>
+
+<article class="post">
+  <div class="head"><img class="mini" src="sources/mc1-4/avatar_mini_icon.png"><div><div class="user">GAMEBYTE</div><div class="label">Boss Test</div></div></div>
+  <img class="media" src="sources/mc1-4/boss_test.png">
+  <div class="actions"><button class="like">♡ 241</button></div>
+  <div class="caption">Проверяю босса на максимальной сложности. Одна атака почти нечестная, но у неё есть слабое место.</div>
+  <div class="comments">
+    <div class="comment"><div class="dot">M</div><div class="bubble"><b>MaxLevel</b> Жду следующий тест 🔥</div></div>
+    <div class="comment"><div class="dot">N</div><div class="bubble"><b>NeoCat</b> Вот это разбор!</div></div>
+  </div>
+</article>
+
+<article class="post">
+  <div class="head"><img class="mini" src="sources/mc1-4/avatar_mini_icon.png"><div><div class="user">GAMEBYTE</div><div class="label">World Tour</div></div></div>
+  <img class="media" src="sources/mc1-4/world_tour.png">
+  <div class="actions"><button class="like">♡ 318</button></div>
+  <div class="caption">Обошёл несколько игровых миров: фантастическое королевство, космос, пиратский остров и сложный obby.</div>
+  <div class="comments">
+    <div class="comment"><div class="dot">S</div><div class="bubble"><b>SoniaStar</b> Как настоящий игровой канал 😍</div></div>
+    <div class="comment"><div class="dot">R</div><div class="bubble"><b>RoboTim</b> Проверь ещё кооператив!</div></div>
+  </div>
+</article>
+
+<article class="post">
+  <div class="head"><img class="mini" src="sources/mc1-4/avatar_mini_icon.png"><div><div class="user">GAMEBYTE</div><div class="label">3D Avatar</div></div></div>
+  <div class="model-card">
+    <img src="sources/mc1-4/avatar_3d_model.png" alt="3D-образ GameByte">
+    <div class="model-badge">3D AVATAR PREVIEW</div>
+  </div>
+  <div class="actions"><button class="like">♡ 512</button></div>
+  <div class="caption">Так выглядит мой 3D-образ: модель со всех сторон, игровой интерфейс и характеристики персонажа.</div>
+  <div class="comments">
+    <div class="comment"><div class="dot">V</div><div class="bubble"><b>VikaMoon</b> Выглядит как герой настоящей игры!</div></div>
+    <div class="comment"><div class="dot">G</div><div class="bubble"><b>GameFox</b> 3D-версия получилась топовой 🔥</div></div>
+  </div>
+</article>
+
+</div>
+</section>
+
+<section id="gallery" class="tab">
+<div class="gallery">
+  <img src="sources/mc1-4/avatar_mini_icon.png">
+  <img src="sources/mc1-4/review_obzor1.png">
+  <img src="sources/mc1-4/boss_test.png">
+  <img src="sources/mc1-4/world_tour.png">
+  <img src="sources/mc1-4/avatar_3d_model.png">
+</div>
+</section>
+</div>
+
+<script>
+const tabs=[...document.querySelectorAll('.nav button')];
+const panels=[...document.querySelectorAll('.tab')];
+tabs.forEach(b=>b.onclick=()=>{
+  tabs.forEach(x=>x.classList.toggle('active',x===b));
+  panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
+});
+document.querySelectorAll('.like').forEach(btn=>btn.onclick=()=>{
+  const n=Number(btn.textContent.match(/\d+/)[0]);
+  const liked=btn.dataset.liked==='1';
+  btn.dataset.liked=liked?'0':'1';
+  btn.textContent=(liked?'♡ ':'♥ ')+(liked?n-1:n+1);
+});
+</script>
+</body>
+</html>
